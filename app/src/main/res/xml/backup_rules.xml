@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="eid_fund_manager.db" />
+    <include domain="database" path="eid_fund_manager.db-wal" />
+    <include domain="database" path="eid_fund_manager.db-shm" />
+    <include domain="file" path="auto_backups/" />
+    <include domain="file" path="datastore/" />
+</full-backup-content>

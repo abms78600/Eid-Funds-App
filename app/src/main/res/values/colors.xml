@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="islamic_green_deep">#FF064E3B</color>
+    <color name="emerald_green">#FF168665</color>
+    <color name="premium_gold">#FFF5B51B</color>
+    <color name="soft_mint">#FFEAF5EF</color>
+    <color name="app_background">#FFF3F8F6</color>
+    <color name="dark_text">#FF152820</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

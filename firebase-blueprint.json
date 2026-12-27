@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "EidLedger": {
+      "title": "EidLedger",
+      "description": "An independent Eid collection ledger owned by a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the Eid ledger (1-80 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "ContributionRecord": {
+      "title": "ContributionRecord",
+      "description": "A person's exact PKR donation entry stored in integer paisas inside a specific Eid ledger.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "eidId": {
+          "type": "string",
+          "description": "Parent Eid ledger document ID."
+        },
+        "personName": {
+          "type": "string",
+          "description": "Contributor name (1-100 characters)."
+        },
+        "masjidPaisa": {
+          "type": "integer",
+          "description": "Masjid contribution in exact integer paisas (>= 0)."
+        },
+        "qariPaisa": {
+          "type": "integer",
+          "description": "Qari Sahib contribution in exact integer paisas (>= 0)."
+        },
+        "sufiRafiqPaisa": {
+          "type": "integer",
+          "description": "Sufi Rafiq contribution in exact integer paisas (>= 0)."
+        },
+        "niamatPaisa": {
+          "type": "integer",
+          "description": "Niamat (Dhol / Doga) contribution in exact integer paisas (>= 0)."
+        },
+        "totalPaisa": {
+          "type": "integer",
+          "description": "Exact sum of all four categories in paisas."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "eidId",
+        "personName",
+        "masjidPaisa",
+        "qariPaisa",
+        "sufiRafiqPaisa",
+        "niamatPaisa",
+        "totalPaisa",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/eids/{eidId}": {
+      "schema": { "$ref": "#/entities/EidLedger" },
+      "description": "Independent Eid ledgers owned by the authenticated user."
+    },
+    "/users/{userId}/eids/{eidId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/ContributionRecord" },
+      "description": "Individual contribution records isolated inside a parent Eid ledger."
+    }
+  }
+}

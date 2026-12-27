@@ -1,0 +1,6 @@
+{
+  "name": "Eid Fund Manager Pro",
+  "description": "Premium bilingual (Urdu RTL & English) Eid donation and fund management app with multi-Eid ledgers, real-time cloud sync, offline persistence, backup/restore, CSV/PDF reports, and exact PKR accounting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
